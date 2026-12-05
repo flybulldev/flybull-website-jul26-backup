@@ -471,6 +471,46 @@ header {
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
+summary.course-titles {
+  display: block;
+  position: relative;
+  padding-inline-end: 34px;
+  cursor: pointer;
+}
+
+summary.course-titles::-webkit-details-marker {
+  display: none;
+}
+
+summary.course-titles::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 15px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-65%) rotate(45deg);
+}
+
+.course-item[open] > summary.course-titles::after {
+  transform: translateY(-20%) rotate(225deg);
+}
+
+summary.course-titles:focus-visible {
+  outline: 2px solid #8a5900;
+  outline-offset: 2px;
+}
+
+.course-description {
+  margin: 0;
+  padding: 10px 14px 2px;
+  color: #51473d;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
 .course-titles:hover {
   transform: translateY(-2px);
   border-color: rgba(212, 160, 23, 0.5);
