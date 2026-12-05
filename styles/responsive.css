@@ -39,9 +39,11 @@
   }
 
   #hero-content {
+    flex-direction: column;
     min-height: auto;
-    padding: 40px 0;
+    padding: 40px 12px;
     justify-content: center;
+    gap: 24px;
   }
 
   #hero-text {
@@ -64,6 +66,30 @@
   .btn-hero {
     padding: 10px 24px;
     font-size: 0.9rem;
+  }
+
+  .hero-course-cards {
+    width: 100%;
+    max-width: 320px;
+    gap: 9px;
+  }
+
+  .hero-course-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .hero-course-code {
+    font-size: 1.15rem;
+  }
+
+  .hero-course-more-link {
+    padding-inline: 10px;
+    font-size: 0.875rem;
   }
 
   #platforms-img {
