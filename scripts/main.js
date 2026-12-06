@@ -137,6 +137,7 @@ window.onload = () => {
     "Cover_c_33.png",
     "Cover_c_36.png",
     "Cover_c_46.png",
+    "Cover_ss.png",
     "Cover_h_n_s.png",
     "Cover_l_n_b.png",
     "Cover_m&c.png",
