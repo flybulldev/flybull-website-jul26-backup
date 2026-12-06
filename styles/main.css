@@ -1669,6 +1669,7 @@ footer section:nth-child(2) {
 
 .feedback-track {
   display: flex;
+  flex-wrap: nowrap;
   gap: 24px;
   padding-bottom: 6px;
   transition: transform 0.4s ease;
@@ -1676,6 +1677,7 @@ footer section:nth-child(2) {
 
 .feedback-card {
   flex: 0 0 calc(33.333% - 16px);
+  box-sizing: border-box;
   background: #fff;
   border: 1px solid #eee;
   border-radius: 12px;
@@ -1741,7 +1743,8 @@ footer section:nth-child(2) {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.25s ease;
+  transition-property: background-color, color, border-color, box-shadow, opacity;
+  transition-duration: 0.25s;
 }
 
 .feedback-arrow:hover {

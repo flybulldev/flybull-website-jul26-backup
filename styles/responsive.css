@@ -68,6 +68,10 @@
     font-size: 0.9rem;
   }
 
+  .hero-actions .btn-hero-secondary {
+    display: none;
+  }
+
   .hero-course-cards {
     width: 100%;
     max-width: 320px;

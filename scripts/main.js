@@ -1147,7 +1147,7 @@ const translations = [
 
   function getVisibleCount() {
     var w = window.innerWidth;
-    if (w <= 768) return 1;
+    if (w <= 575) return 1;
     if (w <= 992) return 2;
     return 3;
   }
@@ -1157,9 +1157,7 @@ const translations = [
     var maxIndex = Math.max(0, cards.length - visibleCount);
     if (currentIndex > maxIndex) currentIndex = maxIndex;
 
-    var gap = 24;
-    var cardWidth = cards[0].offsetWidth;
-    var offset = currentIndex * (cardWidth + gap);
+    var offset = cards[currentIndex].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
     track.style.transform = 'translateX(-' + offset + 'px)';
 
     prevBtn.disabled = currentIndex === 0;
