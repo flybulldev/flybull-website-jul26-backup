@@ -228,18 +228,6 @@
     display: inline-block;
   }
 
-  #offcanvasScrollingLabel .ai-icon {
-    font-size: 0.9rem;
-  }
-
-  #exam-explanation-text {
-    font-size: 0.9rem;
-  }
-
-  #offcanvasScrollingLabel {
-    font-size: 1rem;
-  }
-
   #vocabulary .btn-lg {
     padding: 6px 12px;
     font-size: 0.8rem;

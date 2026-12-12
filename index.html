@@ -907,8 +907,9 @@
           <button type="button" class="btn btn-outline-primary mobile-only-btn" id="exam-translate-btn-mobile">
             翻译
           </button>
-          <button type="button" class="btn btn-outline-danger ai-btn" data-bs-toggle="offcanvas"
-            data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling" id="exam-ai-btn">
+          <button type="button" class="btn ai-btn" data-bs-toggle="offcanvas"
+            data-bs-target="#offcanvasScrolling" aria-controls="offcanvasScrolling" aria-expanded="false"
+            aria-haspopup="dialog" id="exam-ai-btn">
             AI 解题
           </button>
           <button type="button" class="btn btn-outline-warning" id="exam-next-btn">
@@ -917,17 +918,21 @@
         </div>
       </div>
 
-      <!-- Offcanvas to show the explanation text -->
-      <div class="offcanvas offcanvas-bottom" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
+      <div class="offcanvas offcanvas-bottom ai-explanation" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
         id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
-        <div class="offcanvas-header">
-          <h5 class="offcanvas-title" id="offcanvasScrollingLabel">
-            <i class="bi bi-stars ai-icon"></i> 飞牛智能为您解答
-          </h5>
-          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        <div class="offcanvas-header ai-chat-header">
+          <i class="bi bi-stars ai-chat-avatar" aria-hidden="true"></i>
+          <h2 class="ai-chat-title" id="offcanvasScrollingLabel">飞牛智能为您解答</h2>
+          <button type="button" class="ai-chat-close" data-bs-dismiss="offcanvas" aria-label="关闭解题窗口">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
         </div>
-        <div class="offcanvas-body">
-          <p style="white-space: pre-line" id="exam-explanation-text"></p>
+        <div class="offcanvas-body ai-chat-body" role="region" aria-label="试题对话" tabindex="0">
+          <p class="ai-chat-question" id="exam-explanation-question"></p>
+          <div class="ai-chat-reply">
+            <i class="bi bi-stars ai-chat-avatar" aria-hidden="true"></i>
+            <p class="ai-chat-answer" id="exam-explanation-text" aria-live="polite" aria-atomic="true"></p>
+          </div>
         </div>
       </div>
     </div>

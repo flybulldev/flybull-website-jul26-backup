@@ -382,6 +382,10 @@ const translations = [
   var backBtn = document.getElementById("exam-back-btn");
   var nextBtn = document.getElementById("exam-next-btn");
   var aiBtn = document.getElementById("exam-ai-btn");
+  var explanationWindow = document.getElementById("offcanvasScrolling");
+  var explanationBody = explanationWindow.querySelector(".ai-chat-body");
+  var explanationCloseBtn = explanationWindow.querySelector(".ai-chat-close");
+  var explanationQuestionEl = document.getElementById("exam-explanation-question");
   var explanationTextEl = document.getElementById("exam-explanation-text");
 
   // Build question number boxes
@@ -424,6 +428,7 @@ const translations = [
 
     questionTextEl.textContent =
       currentIndex + 1 + ". " + (translate ? t.question : q.question);
+    explanationQuestionEl.textContent = questionTextEl.textContent;
 
     // Image
     if (q.image) {
@@ -594,16 +599,23 @@ const translations = [
   }
 
   async function typeExplanation() {
+    if (aiBtn.getAttribute("aria-expanded") !== "true") return;
+
     var taskId = ++explanationTaskId;
+    explanationTextEl.setAttribute("aria-busy", "true");
     explanationTextEl.textContent = "";
+    explanationBody.scrollTop = 0;
     var explanation = questions[currentIndex].explanation;
     for (var i = 0; i < explanation.length; i++) {
-      if (explanationTaskId !== taskId) break;
+      if (explanationTaskId !== taskId) return;
+      var distanceFromBottom = explanationBody.scrollHeight - explanationBody.scrollTop - explanationBody.clientHeight;
       explanationTextEl.textContent += explanation[i];
+      if (distanceFromBottom <= 24) explanationBody.scrollTop = explanationBody.scrollHeight;
       await new Promise(function (resolve) {
         setTimeout(resolve, 50);
       });
     }
+    if (explanationTaskId === taskId) explanationTextEl.removeAttribute("aria-busy");
   }
 
   // Event listeners
@@ -615,7 +627,19 @@ const translations = [
   flagBtn.addEventListener("click", flag);
   backBtn.addEventListener("click", back);
   nextBtn.addEventListener("click", next);
-  aiBtn.addEventListener("click", typeExplanation);
+  explanationWindow.addEventListener("show.bs.offcanvas", function () {
+    aiBtn.setAttribute("aria-expanded", "true");
+    typeExplanation();
+  });
+  explanationWindow.addEventListener("shown.bs.offcanvas", function () {
+    explanationWindow.removeAttribute("aria-modal");
+    explanationCloseBtn.focus({ preventScroll: true });
+  });
+  explanationWindow.addEventListener("hide.bs.offcanvas", function () {
+    aiBtn.setAttribute("aria-expanded", "false");
+    explanationTaskId++;
+    explanationTextEl.removeAttribute("aria-busy");
+  });
 
   // Initial render
   render();
