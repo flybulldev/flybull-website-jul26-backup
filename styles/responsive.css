@@ -40,6 +40,7 @@
 
   #hero-content {
     flex-direction: column;
+    align-items: center;
     min-height: auto;
     padding: 40px 12px;
     justify-content: center;
@@ -73,9 +74,14 @@
   }
 
   .hero-course-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
     max-width: 320px;
     gap: 9px;
+  }
+
+  .hero-course-card-more {
+    display: block;
   }
 
   .hero-course-card {
