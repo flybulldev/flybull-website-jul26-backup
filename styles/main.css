@@ -213,10 +213,11 @@ header {
 
 .hero-course-code {
   font-family: Bahnschrift, "Arial Narrow", system-ui, sans-serif;
-  font-size: clamp(2rem, 3.7vw, 3.25rem);
+  font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .hero-course-card-more {
