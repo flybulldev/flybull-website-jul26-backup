@@ -14,8 +14,8 @@ function toHome() {
 }
 
 const MAC_DOWNLOAD_URLS = {
-  appleSilicon: "https://github.com/flybulldev/flybull/releases/download/v1.5.5/Flybull-1.5.5-arm64.dmg",
-  universal: "https://github.com/flybulldev/flybull/releases/download/v1.5.5/Flybull-1.5.5-universal.dmg",
+  appleSilicon: "https://github.com/flybulldev/flybull/releases/download/v1.5.6/Flybull-1.5.6-arm64.dmg",
+  universal: "https://github.com/flybulldev/flybull/releases/download/v1.5.6/Flybull-1.5.6-universal.dmg",
 };
 let detectedMacChipType = "unknown";
 
